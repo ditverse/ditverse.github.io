@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raditya Rizki Raharja | Ditverse v2.0</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Devicon (Brand Icons) -->
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0d1117', // GitHub Dark Bg
+                            800: '#161b22', // GitHub Card Bg
+                            700: '#30363d', // GitHub Border
+                            600: '#8b949e', // GitHub Text Muted
+                        },
+                        accent: {
+                            primary: '#2ea043', // GitHub Green
+                            secondary: '#58a6ff', // GitHub Blue
+                            glow: 'rgba(46, 160, 67, 0.15)'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Lenis & Utilities -->
+    <style>
+        html.lenis {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Hide Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b949e;
+        }
+
+        /* Glow Effect Utility */
+        .card-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-glow::before {
+            content: "";
+            position: absolute;
+            top: var(--mouse-y, 50%);
+            left: var(--mouse-x, 50%);
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(46, 160, 67, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .card-glow:hover::before {
+            opacity: 1;
+        }
+        
+        /* GitHub Contribution Graph Adjustment */
+        .js-calendar-graph-svg text.month { font-size: 10px; fill: #8b949e; }
+        .js-calendar-graph-svg text.wday { font-size: 9px; fill: #8b949e; }
+
+        /* Chat Widget Animations */
+        .chat-enter {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .chat-exit {
+            animation: slideOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(20px) scale(0.95); pointer-events: none; }
+        }
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-200 antialiased selection:bg-accent-primary selection:text-white overflow-x-hidden">
+
+    <!-- Floating Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 top-0 py-6 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-dark-800/80 backdrop-blur-md border border-dark-700 rounded-full px-6 py-3 flex justify-between items-center shadow-lg">
+                <a href="#" class="font-mono font-bold text-xl tracking-tighter text-white">Ditverse<span class="text-accent-primary">.</span></a>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#github-connect" class="hover:text-white transition-colors">Github</a>
+                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                    <a href="#skills" class="hover:text-white transition-colors">Stack</a>
+                </div>
+                <a href="#contact" class="bg-white text-dark-900 px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-200 transition-transform hover:scale-105">
+                    Let's Talk
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Magazine Style - Revised) -->
+    <section id="about" class="min-h-screen flex items-end pb-12 md:pb-24 px-6 relative bg-dark-900 overflow-hidden cursor-default group">
+        
+        <!-- 1. Background Grain -->
+        <div class="absolute inset-0 z-0 pointer-events-none opacity-20 mix-blend-overlay">
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150"></div>
+        </div>
+
+        <!-- 2. Giant Interactive Watermark (Parallax) -->
+        <div id="parallax-bg" class="absolute top-10 right-0 md:-right-20 text-[25vw] font-black text-white opacity-[0.03] leading-none pointer-events-none select-none transition-transform duration-100 ease-out will-change-transform">
+            DEV
+        </div>
+
+        <div class="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-end relative z-10">
+            
+            <!-- Col 1: Introduction -->
+            <div class="md:col-span-4 mb-2 md:mb-4 relative">
+                <div class="gsap-line w-0 h-1 bg-white mb-6"></div>
+                <p class="text-gray-400 text-sm font-mono leading-relaxed text-justify mix-blend-difference reveal-text opacity-0">
+                    HELLO, I'M RADITYA RIZKI. A MULTIDISCIPLINARY DEVELOPER FOCUSING ON BACKEND SYSTEMS, WEB TECHNOLOGIES, AND ARTIFICIAL INTELLIGENCE SOLUTIONS.
+                </p>
+                <div class="mt-8 reveal-text opacity-0">
+                    <a href="#contact" class="inline-block relative text-white text-sm font-bold uppercase tracking-widest hover:text-gray-300 transition-colors after:content-[''] after:absolute after:w-full after:scale-x-100 after:h-px after:bottom-0 after:left-0 after:bg-white after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-0 hover:after:origin-bottom-left">
+                        Get in touch ->
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Massive Headline & Status -->
+            <div class="md:col-span-8 text-right relative">
+                <!-- Headline -->
+                <h1 class="text-6xl md:text-9xl font-black text-white tracking-tighter leading-[0.85] mb-6">
+                    <span class="block overflow-hidden"><span class="reveal-title inline-block translate-y-full">DIGITAL</span></span>
+                    <span class="block overflow-hidden"><span class="reveal-title inline-block translate-y-full text-gray-600">ARCHITECT.</span></span>
+                </h1>
+                
+                <!-- Status & Scroll Indicator -->
+                <div class="flex flex-col items-end mt-12 space-y-4 opacity-0 reveal-text">
+                    <div class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
+                        <span>Based in Indonesia</span>
+                        <span class="w-8 h-px bg-gray-700"></span>
+                        <span class="flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-accent-primary"></span></span> Available</span>
+                    </div>
+                    
+                    <a href="#projects" class="group flex items-center gap-2 text-white hover:text-accent-primary transition-colors">
+                        <span class="text-sm font-bold">SCROLL TO EXPLORE</span>
+                        <div class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center group-hover:border-accent-primary group-hover:animate-bounce">
+                            <i class="ph ph-arrow-down text-sm"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW GITHUB SECTION (Glass Card + 4 Repos + Contributor) -->
+    <section id="github-connect" class="py-20 px-6 bg-dark-900 border-t border-dark-800/50">
+        <div class="max-w-6xl mx-auto">
+            <!-- Glass Card Layout -->
+            <div class="rounded-3xl bg-dark-900/60 border border-dark-700/80 backdrop-blur-md overflow-hidden shadow-2xl relative">
+                 <!-- Decorative Bg Icon -->
+                 <div class="absolute top-0 right-0 p-6 opacity-5 pointer-events-none">
+                    <i class="ph ph-github-logo text-9xl text-white"></i>
+                 </div>
+
+                 <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Sidebar (Profile) - Compact & Clear -->
+                    <div class="lg:col-span-4 p-8 border-b lg:border-b-0 lg:border-r border-dark-700/80 flex flex-col items-center lg:items-start text-center lg:text-left bg-dark-800/20">
+                        <!-- Avatar Area -->
+                        <div class="relative mb-6 group">
+                            <div class="w-32 h-32 md:w-40 md:h-40 p-1 rounded-full border-2 border-dark-600 group-hover:border-accent-primary transition-colors bg-dark-900">
+                                 <!-- Skeleton/Image -->
+                                 <img id="gh-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23161b22'/%3E%3C/svg%3E" class="w-full h-full rounded-full object-cover animate-pulse">
+                            </div>
+                            <div class="absolute bottom-2 right-2 px-3 py-1 bg-dark-900 rounded-full border border-dark-600 text-[10px] font-mono text-green-400 flex items-center gap-1 shadow-lg transform group-hover:scale-105 transition-transform">
+                                <span class="relative flex h-2 w-2">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                </span>
+                                Hireable
+                            </div>
+                        </div>
+
+                        <!-- Info -->
+                        <div id="gh-name-container" class="w-full">
+                            <div id="gh-name" class="h-8 w-3/4 bg-dark-700 rounded animate-pulse mb-2 mx-auto lg:mx-0"></div>
+                            <div id="gh-username" class="h-4 w-1/2 bg-dark-800 rounded animate-pulse mb-4 mx-auto lg:mx-0"></div>
+                        </div>
+                        <div id="gh-bio" class="w-full mb-6 space-y-2">
+                            <div class="h-3 w-full bg-dark-800 rounded animate-pulse"></div>
+                            <div class="h-3 w-5/6 bg-dark-800 rounded animate-pulse"></div>
+                        </div>
+
+                        <!-- Compact Stats Row -->
+                        <div class="flex items-center gap-4 text-xs font-mono text-gray-300 mb-6 bg-dark-900/50 p-3 rounded-lg border border-dark-700 w-full justify-center lg:justify-start">
+                            <div class="flex items-center gap-2">
+                                <i class="ph ph-users text-gray-500"></i> <span id="gh-followers" class="font-bold text-white">-</span> <span class="text-gray-600 hidden xl:inline">Followers</span>
+                            </div>
+                            <div class="w-px h-3 bg-dark-600"></div>
+                            <div class="flex items-center gap-2">
+                                <i class="ph ph-git-repository text-gray-500"></i> <span id="gh-total-repos" class="font-bold text-white">-</span> <span class="text-gray-600 hidden xl:inline">Repos</span>
+                            </div>
+                        </div>
+
+                        <!-- Meta Info -->
+                        <div class="space-y-2 text-xs text-gray-500 w-full font-mono">
+                            <div class="flex items-center justify-center lg:justify-start gap-2">
+                                <i class="ph ph-map-pin"></i> <span id="gh-location">...</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start gap-2">
+                                <i class="ph ph-link"></i> <a id="gh-blog" href="#" class="hover:text-white truncate transition-colors">...</a>
+                            </div>
+                        </div>
+                        
+                        <a href="https://github.com/ditverse" target="_blank" class="mt-6 w-full py-2 bg-dark-700 hover:bg-dark-600 border border-dark-600 text-white text-xs font-bold rounded flex items-center justify-center gap-2 transition-all">
+                            <i class="ph ph-github-logo"></i> View Full Profile
+                        </a>
+                    </div>
+
+                    <!-- Main Content (Repos & Graph) -->
+                    <div class="lg:col-span-8 p-8 bg-dark-900/10 flex flex-col justify-between">
+                        <!-- Header -->
+                        <div class="flex justify-between items-end mb-6">
+                            <div>
+                                <span class="text-accent-primary font-mono text-xs tracking-widest uppercase mb-1 block">Pinned Repositories</span>
+                                <h3 class="text-2xl font-bold text-white">Latest Activity</h3>
+                            </div>
+                            <div class="text-xs font-mono text-gray-500 hidden sm:block">Public Access</div>
+                        </div>
+
+                        <!-- Repo Grid (2x2 = 4 cards) -->
+                        <div id="gh-repo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <!-- Skeleton Cards (4x) -->
+                            <div class="h-28 bg-dark-800 border border-dark-700 rounded-lg animate-pulse"></div>
+                            <div class="h-28 bg-dark-800 border border-dark-700 rounded-lg animate-pulse"></div>
+                            <div class="h-28 bg-dark-800 border border-dark-700 rounded-lg animate-pulse"></div>
+                            <div class="h-28 bg-dark-800 border border-dark-700 rounded-lg animate-pulse"></div>
+                        </div>
+
+                        <!-- Contributions -->
+                        <div class="mt-auto">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-squares-four text-accent-primary"></i>
+                                    <span class="text-sm font-bold text-white">Contribution Map</span>
+                                </div>
+                                <span class="text-[10px] text-gray-500 font-mono">2024 - 2025</span>
+                            </div>
+                            <div class="w-full overflow-hidden border border-dark-700 rounded-xl bg-dark-900/80 p-4">
+                                 <!-- Filtered to look authentic dark mode -->
+                                 <img id="gh-chart" src="" alt="Contribution Graph" class="w-full" style="filter: invert(88%) hue-rotate(180deg);">
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Cloud Section -->
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                    <i class="ph ph-cpu text-accent-primary"></i>
+                    Tech Stack
+                </h2>
+                <span class="text-xs text-gray-500 font-mono hidden md:block">Click card for details</span>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Skill Item: Golang -->
+                <div onclick="openSkillModal('golang')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="devicon-go-plain text-3xl text-cyan-400"></i>
+                        <div>
+                            <h3 class="font-bold text-white">Golang</h3>
+                            <p class="text-xs text-gray-500 font-mono">Backend API</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Item: Laravel -->
+                 <div onclick="openSkillModal('laravel')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="devicon-laravel-original text-3xl text-red-500"></i>
+                        <div>
+                            <h3 class="font-bold text-white">Laravel</h3>
+                            <p class="text-xs text-gray-500 font-mono">Fullstack</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Item: PHP -->
+                <div onclick="openSkillModal('php')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="devicon-php-plain text-3xl text-indigo-400"></i>
+                        <div>
+                            <h3 class="font-bold text-white">PHP</h3>
+                            <p class="text-xs text-gray-500 font-mono">Core Logic</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Item: JS -->
+                <div onclick="openSkillModal('js')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="ph ph-file-js text-3xl text-yellow-400"></i>
+                        <div>
+                            <h3 class="font-bold text-white">JavaScript</h3>
+                            <p class="text-xs text-gray-500 font-mono">Interactivity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Item: Python -->
+                <div onclick="openSkillModal('python')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="devicon-python-plain text-3xl text-blue-300"></i>
+                        <div>
+                            <h3 class="font-bold text-white">Python</h3>
+                            <p class="text-xs text-gray-500 font-mono">AI & Scripting</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Item: SQL -->
+                <div onclick="openSkillModal('sql')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="ph ph-database text-3xl text-blue-500"></i>
+                        <div>
+                            <h3 class="font-bold text-white">SQL</h3>
+                            <p class="text-xs text-gray-500 font-mono">Postgre/MySQL</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skill Item: Tailwind -->
+                 <div onclick="openSkillModal('tailwind')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="devicon-tailwindcss-original text-3xl text-sky-400"></i>
+                        <div>
+                            <h3 class="font-bold text-white">Tailwind</h3>
+                            <p class="text-xs text-gray-500 font-mono">Styling</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Item: Git -->
+                <div onclick="openSkillModal('git')" class="card-glow p-4 rounded-xl border border-dark-700 bg-dark-800/50 hover:border-accent-primary/50 transition-all hover:scale-[1.02] cursor-pointer group">
+                    <div class="relative z-10 flex items-center gap-3">
+                        <i class="ph ph-git-branch text-3xl text-orange-500"></i>
+                        <div>
+                            <h3 class="font-bold text-white">Git</h3>
+                            <p class="text-xs text-gray-500 font-mono">Version Control</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (Bento Grid) -->
+    <section id="projects" class="py-24 px-6 bg-dark-900 border-t border-dark-800/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2">Featured Projects</h2>
+                    <p class="text-gray-400">Koleksi hasil karya dari eksplorasi Web, Jaringan, dan AI.</p>
+                </div>
+                
+                <!-- Dynamic Filter -->
+                <div class="flex gap-1 p-1.5 bg-dark-800 rounded-lg border border-dark-700 shadow-inner">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-5 py-2 rounded-md text-sm font-bold transition-all bg-dark-700 text-white shadow-sm" data-filter="all">All</button>
+                    <button onclick="filterProjects('web')" class="filter-btn px-5 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-white transition-all hover:bg-dark-700/50" data-filter="web">Web</button>
+                    <button onclick="filterProjects('network')" class="filter-btn px-5 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-white transition-all hover:bg-dark-700/50" data-filter="network">NetOps</button>
+                    <button onclick="filterProjects('ai')" class="filter-btn px-5 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-white transition-all hover:bg-dark-700/50" data-filter="ai">AI</button>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px] transition-all duration-500 ease-in-out">
+                
+                <!-- Project 1 -->
+                <div class="project-card group md:col-span-2 row-span-1 md:row-span-2 relative rounded-3xl overflow-hidden border border-dark-700 bg-dark-800 shadow-2xl" 
+                     data-category="network" 
+                     data-original-classes="md:col-span-2 row-span-1 md:row-span-2">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1558494949-efc5e60fc549?q=80&w=2070&auto=format&fit=crop" alt="NetOps" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 group-hover:opacity-40">
+                    <div class="absolute bottom-0 left-0 p-8 z-20 w-full translate-y-2 group-hover:translate-y-0 transition-transform duration-500 content-wrapper">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-accent-primary font-mono text-xs tracking-widest uppercase mb-2 inline-block px-2 py-1 bg-accent-primary/10 rounded border border-accent-primary/20">Network Automation</span>
+                                <h3 class="text-3xl font-bold text-white mb-2 leading-tight">NetOps Configurator Tool</h3>
+                                <p class="text-gray-300 max-w-lg line-clamp-2 group-hover:line-clamp-none transition-all description">
+                                    Tools otomatisasi jaringan berbasis Python untuk monitoring dan konfigurasi perangkat switch/router secara massal, mengurangi waktu deployment hingga 40%.
+                                </p>
+                            </div>
+                            <a href="#" class="h-12 w-12 rounded-full bg-white text-dark-900 flex items-center justify-center hover:bg-accent-primary hover:text-white transition-all shadow-lg transform group-hover:rotate-45">
+                                <i class="ph ph-arrow-up-right text-xl"></i>
+                            </a>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 tags-container">
+                            <span class="px-3 py-1 bg-dark-900/80 backdrop-blur-md border border-dark-600 rounded-full text-xs text-white font-mono">Python 3.9</span>
+                            <span class="px-3 py-1 bg-dark-900/80 backdrop-blur-md border border-dark-600 rounded-full text-xs text-white font-mono">Ansible</span>
+                            <span class="px-3 py-1 bg-dark-900/80 backdrop-blur-md border border-dark-600 rounded-full text-xs text-white font-mono">Paramiko</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group md:col-span-1 row-span-1 md:row-span-2 relative rounded-3xl overflow-hidden border border-dark-700 bg-dark-800 shadow-2xl" 
+                     data-category="web" 
+                     data-original-classes="md:col-span-1 row-span-1 md:row-span-2">
+                     <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent z-10"></div>
+                     <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop" alt="Campus Lending" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-50 group-hover:opacity-30">
+                     <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
+                        <span class="text-indigo-400 font-mono text-xs tracking-widest uppercase mb-2 inline-block px-2 py-1 bg-indigo-500/10 rounded border border-indigo-500/20">Web Application</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Campus Lending</h3>
+                        <p class="text-gray-300 text-sm mb-6 leading-relaxed description">
+                            Sistem peminjaman fasilitas kampus terintegrasi dengan persetujuan digital dan tracking real-time.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-dark-900/80 border border-dark-600 rounded text-[10px] text-white font-mono">Laravel 10</span>
+                            <span class="px-2 py-1 bg-dark-900/80 border border-dark-600 rounded text-[10px] text-white font-mono">MySQL</span>
+                            <span class="px-2 py-1 bg-dark-900/80 border border-dark-600 rounded text-[10px] text-white font-mono">Tailwind</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-sm font-bold text-white hover:text-accent-primary transition-colors">
+                            View Case Study <i class="ph ph-caret-right ml-1"></i>
+                        </a>
+                     </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card group md:col-span-1 row-span-1 relative rounded-3xl overflow-hidden border border-dark-700 bg-dark-800 shadow-lg hover:border-purple-500/50 transition-colors" 
+                     data-category="ai"
+                     data-original-classes="md:col-span-1 row-span-1">
+                    <div class="absolute inset-0 bg-dark-800 z-0"></div>
+                    <div class="absolute inset-0 p-6 z-10 flex flex-col justify-between hover:bg-dark-700/30 transition-colors">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 bg-purple-500/10 rounded-xl border border-purple-500/20">
+                                <i class="ph ph-brain text-3xl text-purple-400"></i>
+                            </div>
+                            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="ph ph-github-logo text-2xl"></i></a>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">Sentiment Analysis</h3>
+                            <p class="text-sm text-gray-400 mt-2 line-clamp-2 description">Model NLP sederhana menggunakan Python & NLTK untuk analisis sentimen ulasan produk.</p>
+                            <div class="mt-3 flex gap-2 tags-container opacity-50 group-hover:opacity-100 transition-opacity">
+                                <span class="text-[10px] text-gray-500 font-mono">#Python</span>
+                                <span class="text-[10px] text-gray-500 font-mono">#NLP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 4 -->
+                 <div class="project-card group md:col-span-2 row-span-1 relative rounded-3xl overflow-hidden border border-dark-700 bg-dark-800 shadow-lg" 
+                      data-category="web"
+                      data-original-classes="md:col-span-2 row-span-1">
+                    <div class="absolute inset-0 bg-dark-800 z-0"></div>
+                    <div class="absolute inset-0 p-8 z-10 flex flex-row items-center justify-between hover:bg-dark-700/30 transition-colors">
+                        <div>
+                            <span class="text-emerald-400 font-mono text-xs tracking-widest uppercase">Frontend Development</span>
+                            <h3 class="text-2xl font-bold text-white mt-2 group-hover:text-accent-primary transition-colors">Ditverse Portfolio v1.0</h3>
+                            <p class="text-sm text-gray-400 mt-2 max-w-sm description">
+                                Iterasi pertama website personal menggunakan HTML/CSS murni. Fondasi awal sebelum migrasi ke v2.
+                            </p>
+                        </div>
+                        <div class="h-16 w-16 rounded-full bg-dark-700 flex items-center justify-center border border-dark-600 group-hover:scale-110 transition-transform">
+                            <i class="ph ph-globe text-3xl text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+             <h2 class="text-2xl font-bold text-white mb-10 text-center">Journey & Experience</h2>
+             <div class="relative border-l border-dark-700 ml-3 md:ml-6 space-y-12">
+                <!-- Item 1 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent-primary shadow-[0_0_10px_rgba(16,185,129,0.5)] group-hover:scale-125 transition-transform"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                        <h3 class="text-lg font-bold text-white group-hover:text-accent-primary transition-colors">IT Committee Member</h3>
+                        <span class="text-xs font-mono text-gray-500 bg-dark-800 px-2 py-1 rounded border border-dark-700">2024 - Present</span>
+                    </div>
+                    <p class="text-emerald-400 font-medium text-sm mb-2">Morris Organization</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Bertanggung jawab atas pemeliharaan website organisasi dan mendukung infrastruktur teknis untuk event kampus.
+                    </p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-dark-600 group-hover:bg-indigo-500 transition-colors"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                        <h3 class="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors">Informatics Student</h3>
+                        <span class="text-xs font-mono text-gray-500 bg-dark-800 px-2 py-1 rounded border border-dark-700">2023 - Present</span>
+                    </div>
+                    <p class="text-indigo-400 font-medium text-sm mb-2">University Name</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Fokus pada Software Engineering dan Jaringan Komputer. IPK saat ini: 3.xx.
+                    </p>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-dark-800 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <span class="text-accent-primary font-mono text-sm tracking-wider uppercase mb-2 block">Available for Hire</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                    Let's Build Something <br>
+                    <span class="text-gray-500">Amazing Together.</span>
+                </h2>
+                <p class="text-gray-400 mb-8 leading-relaxed max-w-md">
+                    Punya ide proyek, tawaran kerjasama, atau sekadar ingin berdiskusi tentang teknologi? Saya selalu terbuka untuk peluang baru.
+                </p>
+                
+                <div class="space-y-4">
+                    <a href="mailto:radityarizki@example.com" class="flex items-center gap-4 p-4 rounded-xl bg-dark-900 border border-dark-700 hover:border-accent-primary transition-all group">
+                        <div class="h-10 w-10 rounded-full bg-dark-800 flex items-center justify-center text-accent-primary group-hover:scale-110 transition-transform">
+                            <i class="ph ph-envelope-simple text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Email Me</h4>
+                            <p class="text-xs text-gray-500 font-mono">radityarizki@example.com</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="flex items-center gap-4 p-4 rounded-xl bg-dark-900 border border-dark-700 hover:border-indigo-500 transition-all group">
+                        <div class="h-10 w-10 rounded-full bg-dark-800 flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform">
+                            <i class="ph ph-linkedin-logo text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">LinkedIn</h4>
+                            <p class="text-xs text-gray-500 font-mono">Connect professionally</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Simple Visual Form -->
+            <div class="bg-dark-900 p-8 rounded-3xl border border-dark-700 shadow-2xl">
+                <form onsubmit="event.preventDefault(); alert('Ini hanya demo frontend!');" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Your Name</label>
+                        <input type="text" class="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent-primary transition-colors" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Message</label>
+                        <textarea rows="4" class="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent-primary transition-colors" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button class="w-full py-4 bg-white text-dark-900 font-bold rounded-lg hover:bg-accent-primary transition-colors flex items-center justify-center gap-2">
+                        Send Message <i class="ph ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 pt-16 pb-8 border-t border-dark-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="font-mono font-bold text-2xl text-white mb-4 block">Ditverse<span class="text-accent-primary">.</span></a>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-sm">
+                        Portfolio personal Raditya Rizki. Dibangun dengan semangat untuk kode yang bersih, performa tinggi, dan desain minimalis.
+                    </p>
+                </div>
+                
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Sitemap</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#about" class="hover:text-accent-primary transition-colors">Home</a></li>
+                        <li><a href="#projects" class="hover:text-accent-primary transition-colors">Projects</a></li>
+                        <li><a href="#skills" class="hover:text-accent-primary transition-colors">Stack</a></li>
+                        <li><a href="#contact" class="hover:text-accent-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Socials</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="ph ph-github-logo"></i> GitHub</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="ph ph-instagram-logo"></i> Instagram</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i class="ph ph-linkedin-logo"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-dark-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-xs font-mono">
+                    &copy; 2025 Raditya Rizki Raharja. All Rights Reserved.
+                </p>
+                <div class="flex gap-4">
+                    <span class="text-xs text-gray-600 font-mono flex items-center gap-1">
+                        <div class="w-2 h-2 rounded-full bg-green-500"></div> System Normal
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ADDED: Skill Detail Modal -->
+    <div id="skill-modal" class="fixed inset-0 z-[60] hidden">
+        <div onclick="closeSkillModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div id="modal-content" class="bg-dark-800 border border-dark-700 rounded-2xl w-full max-w-lg p-6 md:p-8 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto shadow-2xl relative">
+                <button onclick="closeSkillModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+                <div class="flex items-center gap-4 mb-6">
+                    <div id="modal-icon-bg" class="w-16 h-16 rounded-2xl bg-dark-900 border border-dark-700 flex items-center justify-center">
+                        <i id="modal-icon" class="ph text-4xl"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+                        <div id="modal-tags" class="flex gap-2 mt-2"></div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-mono text-gray-500 uppercase tracking-wider">Description</span>
+                        <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed mt-1"></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="bg-dark-900/50 p-3 rounded-lg border border-dark-700">
+                            <span class="text-[10px] font-mono text-gray-500 uppercase">Use Cases</span>
+                            <p id="modal-usecase" class="text-white text-sm font-medium mt-1"></p>
+                        </div>
+                        <div class="bg-dark-900/50 p-3 rounded-lg border border-dark-700">
+                            <span class="text-[10px] font-mono text-gray-500 uppercase">Proficiency</span>
+                            <p id="modal-level" class="text-accent-primary text-sm font-medium mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADDED: Gemini AI Chat Widget -->
+    <div id="gemini-chat-widget" class="fixed bottom-6 right-6 z-[70] flex flex-col items-end gap-4">
+        <!-- Chat Window -->
+        <div id="chat-window" class="bg-dark-800/90 backdrop-blur-xl border border-dark-700 rounded-2xl shadow-2xl w-80 md:w-96 h-[500px] flex flex-col hidden chat-enter origin-bottom-right">
+            <!-- Header -->
+            <div class="p-4 border-b border-dark-700 flex justify-between items-center bg-dark-900/50 rounded-t-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-accent-primary to-blue-500 flex items-center justify-center">
+                        <i class="ph ph-sparkle text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Ditverse AI</h4>
+                        <span class="text-[10px] text-green-400 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span> Online</span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-gray-400 hover:text-white"><i class="ph ph-x"></i></button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 text-sm scrollbar-thin">
+                <div class="flex gap-3">
+                    <div class="w-6 h-6 rounded-full bg-dark-700 flex-shrink-0 flex items-center justify-center"><i class="ph ph-robot text-xs text-gray-400"></i></div>
+                    <div class="bg-dark-700/50 text-gray-200 p-3 rounded-2xl rounded-tl-none max-w-[85%] border border-dark-700">
+                        Halo! Saya asisten AI Raditya. Tanyakan apa saja tentang skill, project, atau pengalamannya! ✨
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 border-t border-dark-700 bg-dark-900/50 rounded-b-2xl">
+                <form onsubmit="handleChatSubmit(event)" class="relative">
+                    <input id="chat-input" type="text" placeholder="Ask about Raditya..." class="w-full bg-dark-900 border border-dark-700 rounded-full pl-4 pr-12 py-3 text-sm text-white focus:outline-none focus:border-accent-primary transition-colors">
+                    <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-accent-primary text-white rounded-full flex items-center justify-center hover:bg-green-600 transition-colors">
+                        <i class="ph ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button onclick="toggleChat()" class="group relative w-14 h-14 bg-gradient-to-tr from-accent-primary to-emerald-600 rounded-full shadow-lg shadow-emerald-500/20 flex items-center justify-center hover:scale-110 transition-transform duration-300">
+            <i class="ph ph-sparkle text-2xl text-white"></i>
+            <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-dark-900"></span>
+        </button>
+    </div>
+
+    <!-- Scripts (GSAP & Lenis) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        const apiKey = ""; // API Key provided by environment
+
+        // 1. Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // A. Entry Animation (Staggered Reveal)
+            const tl = gsap.timeline();
+            tl.to(".gsap-line", { width: "48px", duration: 1, ease: "power4.out", delay: 0.2 })
+              .to(".reveal-title", { y: 0, duration: 1.2, ease: "power4.out", stagger: 0.15 }, "-=0.8")
+              .to(".reveal-text", { opacity: 1, duration: 1, stagger: 0.1 }, "-=0.5");
+
+            // B. Parallax Effect for Background Text ("DEV")
+            const parallaxBg = document.getElementById('parallax-bg');
+            if(parallaxBg) {
+                document.addEventListener('mousemove', (e) => {
+                    const x = (window.innerWidth - e.pageX * 2) / 50; 
+                    const y = (window.innerHeight - e.pageY * 2) / 50; 
+                    parallaxBg.style.transform = `translateX(${x}px) translateY(${y}px)`;
+                });
+            }
+
+            // General Section Reveals
+            const revealElements = document.querySelectorAll("#skills, #projects, #experience, #contact, #github-connect");
+            revealElements.forEach(section => {
+                gsap.fromTo(section, 
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 80%",
+                            end: "top 50%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+        });
+
+        // Navbar Float Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.add('py-6');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 3. REVISED: Smart Project Filtering Logic
+        function filterProjects(category) {
+            // Update buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-dark-700', 'text-white');
+                    btn.classList.remove('text-gray-400', 'hover:bg-dark-700/50');
+                } else {
+                    btn.classList.remove('bg-dark-700', 'text-white');
+                    btn.classList.add('text-gray-400', 'hover:bg-dark-700/50');
+                }
+            });
+
+            // Filter items & Adjust Layout
+            const grid = document.getElementById('project-grid');
+            const projects = document.querySelectorAll('.project-card');
+            
+            // Calculate Visible Projects for Grid Adjustment
+            let visibleCount = 0;
+            if (category !== 'all') {
+                 projects.forEach(card => {
+                    if (card.dataset.category === category) visibleCount++;
+                 });
+            }
+
+            // Reset Grid to Default (3 cols) initially
+            grid.className = 'grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px] transition-all duration-500 ease-in-out';
+
+            // Dynamic Grid Logic based on Count
+            if (category !== 'all') {
+                if (visibleCount === 1) {
+                    // Single item = Full width
+                    grid.className = 'grid grid-cols-1 gap-6 auto-rows-[400px] transition-all duration-500 ease-in-out';
+                } else if (visibleCount === 2) {
+                    // Two items = 2 Columns
+                    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[350px] transition-all duration-500 ease-in-out';
+                }
+            }
+
+            projects.forEach(card => {
+                const originalClasses = card.dataset.originalClasses;
+                const wrapper = card.querySelector('.content-wrapper');
+                const desc = card.querySelector('.description');
+                const tags = card.querySelector('.tags-container');
+
+                if (category === 'all') {
+                    card.style.display = 'block';
+                    if (originalClasses) {
+                        card.className = 'project-card group relative rounded-3xl overflow-hidden border border-dark-700 bg-dark-800 shadow-2xl ' + originalClasses;
+                    }
+                    if(desc) { desc.classList.remove('line-clamp-none'); desc.classList.add('line-clamp-2'); }
+                    if(wrapper) { wrapper.classList.add('translate-y-2', 'group-hover:translate-y-0'); wrapper.classList.remove('translate-y-0'); }
+                    if(tags) { tags.classList.add('opacity-0', 'group-hover:opacity-100'); tags.classList.remove('opacity-100'); }
+                    
+                    gsap.to(card, {opacity: 1, scale: 1, duration: 0.4});
+                } else {
+                    if (card.dataset.category === category) {
+                        card.style.display = 'block';
+                        card.className = 'project-card group relative rounded-3xl overflow-hidden border border-dark-700 bg-dark-800 shadow-2xl col-span-1 row-span-1';
+                        
+                        if(desc) { desc.classList.remove('line-clamp-2'); desc.classList.add('line-clamp-none'); }
+                        if(wrapper) { wrapper.classList.remove('translate-y-2', 'group-hover:translate-y-0'); wrapper.classList.add('translate-y-0'); }
+                        if(tags) { tags.classList.remove('opacity-0', 'group-hover:opacity-100'); tags.classList.add('opacity-100'); tags.classList.remove('opacity-50'); }
+
+                        gsap.fromTo(card, {opacity: 0, scale: 0.95}, {opacity: 1, scale: 1, duration: 0.4});
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // 4. Interactive Tech Cards (Glow Effect)
+        const cards = document.querySelectorAll('.card-glow');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 5. SKILL POPUP LOGIC
+        const techDetails = {
+            golang: {
+                title: "Go (Golang)",
+                desc: "Bahasa pemrograman open-source dari Google yang mengutamakan kesederhanaan, keandalan, dan efisiensi. Saya menggunakannya untuk membangun microservices dengan concurrency tinggi.",
+                useCase: "REST APIs, gRPC Services, Cloud-Native Apps",
+                level: "Advanced",
+                iconClass: "text-cyan-400",
+                icon: "devicon-go-plain"
+            },
+            laravel: {
+                title: "Laravel",
+                desc: "Framework PHP dengan sintaks ekspresif dan elegan. Saya memanfaatkannya untuk pengembangan fullstack cepat dengan arsitektur MVC yang solid.",
+                useCase: "Web Apps, SaaS Backend, Enterprise Systems",
+                level: "Advanced",
+                iconClass: "text-red-500",
+                icon: "devicon-laravel-original"
+            },
+            php: {
+                title: "PHP",
+                desc: "Bahasa scripting server-side yang menjadi fondasi web dinamis. Saya memiliki pemahaman mendalam tentang OOP dan manajemen database dalam ekosistem PHP.",
+                useCase: "Dynamic Websites, CMS Development, Legacy Maintenance",
+                level: "Intermediate",
+                iconClass: "text-indigo-400",
+                icon: "devicon-php-plain"
+            },
+            js: {
+                title: "JavaScript (ES6+)",
+                desc: "Bahasa inti web modern. Saya menguasai manipulasi DOM, Fetch API, dan konsep asinkron (Async/Await) tanpa bergantung sepenuhnya pada library.",
+                useCase: "Interactive UI, API Integration, Single Page Apps",
+                level: "Intermediate",
+                iconClass: "text-yellow-400",
+                icon: "ph ph-file-js"
+            },
+            python: {
+                title: "Python",
+                desc: "Bahasa serbaguna dengan ekosistem library yang masif. Fokus saya adalah pada Network Automation dan implementasi model AI sederhana.",
+                useCase: "Scripting, Network Automation, AI/ML Basic",
+                level: "Intermediate",
+                iconClass: "text-blue-300",
+                icon: "devicon-python-plain"
+            },
+            sql: {
+                title: "SQL",
+                desc: "Bahasa standar untuk manajemen database relasional. Saya terbiasa merancang skema database yang efisien dan melakukan query kompleks.",
+                useCase: "Data Storage, Reporting, Backend Integration",
+                level: "Intermediate",
+                iconClass: "text-blue-500",
+                icon: "ph ph-database"
+            },
+            tailwind: {
+                title: "Tailwind CSS",
+                desc: "Framework CSS utility-first untuk styling cepat dan responsif. Memungkinkan saya menerjemahkan desain ke kode dengan presisi pixel-perfect.",
+                useCase: "Responsive UI, Dark Mode Implementation, Custom Systems",
+                level: "Advanced",
+                iconClass: "text-sky-400",
+                icon: "devicon-tailwindcss-original"
+            },
+            git: {
+                title: "Git",
+                desc: "Sistem kontrol versi terdistribusi. Saya menggunakannya sehari-hari untuk kolaborasi tim, branching strategy, dan deployment.",
+                useCase: "Code Collaboration, Version History, CI/CD Workflows",
+                level: "Intermediate",
+                iconClass: "text-orange-500",
+                icon: "ph ph-git-branch"
+            }
+        };
+
+        const modal = document.getElementById('skill-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+
+        function openSkillModal(key) {
+            const data = techDetails[key];
+            if(!data) return;
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-desc').innerText = data.desc;
+            document.getElementById('modal-usecase').innerText = data.useCase;
+            document.getElementById('modal-level').innerText = data.level;
+            const iconEl = document.getElementById('modal-icon');
+            iconEl.className = `${data.icon} text-4xl ${data.iconClass}`;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeSkillModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeSkillModal();
+            }
+        });
+
+        // 6. GITHUB API INTEGRATION
+        const GITHUB_USERNAME = 'ditverse';
+        const SPECIFIC_REPOS = [
+            'ducks-vs-obstacles_Greenfoot-Game',
+            'proyek-2-backend',
+            'visionexam-quiz-app',
+            'project-1-mobile_service'
+        ];
+
+        async function fetchGitHubData() {
+            try {
+                // 1. Fetch Profile Info
+                const profileRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
+                if (!profileRes.ok) throw new Error('User not found');
+                const profile = await profileRes.json();
+
+                // Update UI Profile with Real Data
+                document.getElementById('gh-avatar').src = profile.avatar_url;
+                document.getElementById('gh-avatar').classList.remove('animate-pulse');
+                
+                // Name & Username
+                const nameContainer = document.getElementById('gh-name-container');
+                nameContainer.innerHTML = '';
+                const h2Name = document.createElement('h2');
+                h2Name.id = 'gh-name';
+                h2Name.className = 'text-2xl font-bold text-white leading-tight';
+                h2Name.innerText = profile.name || GITHUB_USERNAME;
+                
+                const pUsername = document.createElement('p');
+                pUsername.id = 'gh-username';
+                pUsername.className = 'text-xl text-gray-500 font-light mb-4';
+                pUsername.innerText = `@${profile.login}`;
+                
+                nameContainer.appendChild(h2Name);
+                nameContainer.appendChild(pUsername);
+
+                // Bio
+                const bioContainer = document.getElementById('gh-bio');
+                bioContainer.innerHTML = '';
+                bioContainer.className = 'text-base text-gray-300 mb-4 leading-relaxed text-center md:text-left';
+                bioContainer.innerText = profile.bio || "Fullstack Developer. Code enthusiast. Always learning.";
+
+                // Stats (Followers)
+                const followersEl = document.getElementById('gh-followers').parentElement;
+                followersEl.innerHTML = `<i class="ph ph-users text-gray-500"></i> <span class="font-bold text-white">${profile.followers}</span> <span class="text-gray-600 hidden xl:inline">Followers</span>`;
+                followersEl.classList.remove('animate-pulse');
+
+                const totalReposEl = document.getElementById('gh-total-repos').parentElement;
+                totalReposEl.innerHTML = `<i class="ph ph-git-repository text-gray-500"></i> <span class="font-bold text-white">${profile.public_repos}</span> <span class="text-gray-600 hidden xl:inline">Repos</span>`;
+                totalReposEl.classList.remove('animate-pulse');
+
+                // Location & Blog
+                if(profile.location) {
+                    const locEl = document.getElementById('gh-location').parentElement;
+                    locEl.innerHTML = `<i class="ph ph-map-pin w-3"></i> <span>${profile.location}</span>`;
+                    locEl.classList.remove('animate-pulse');
+                }
+                
+                if(profile.blog) {
+                    const cleanBlog = profile.blog.replace(/^https?:\/\//, '');
+                    const blogUrl = profile.blog.startsWith('http') ? profile.blog : `https://${profile.blog}`;
+                    const blogEl = document.getElementById('gh-blog').parentElement;
+                    blogEl.innerHTML = `<i class="ph ph-link w-3"></i> <a href="${blogUrl}" target="_blank" class="hover:text-accent-secondary truncate">${cleanBlog}</a>`;
+                    blogEl.classList.remove('animate-pulse');
+                }
+
+                // 2. Fetch Repos (Limit 4)
+                const repoGrid = document.getElementById('gh-repo-grid');
+                
+                const repoPromises = SPECIFIC_REPOS.map(repoName => 
+                    fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${repoName}`).then(res => {
+                        if(!res.ok) return null;
+                        return res.json();
+                    })
+                );
+
+                const repos = await Promise.all(repoPromises);
+                
+                repoGrid.innerHTML = ''; 
+
+                repos.forEach(repo => {
+                    if(!repo) return; 
+                    let langColor = 'bg-gray-500';
+                    if(repo.language === 'JavaScript') langColor = 'bg-yellow-400';
+                    if(repo.language === 'PHP') langColor = 'bg-indigo-400';
+                    if(repo.language === 'Go') langColor = 'bg-cyan-400';
+                    if(repo.language === 'Python') langColor = 'bg-blue-400';
+                    if(repo.language === 'HTML') langColor = 'bg-orange-400';
+                    if(repo.language === 'Vue') langColor = 'bg-green-400';
+                    if(repo.language === 'TypeScript') langColor = 'bg-blue-600';
+                    if(repo.language === 'Java') langColor = 'bg-red-500';
+                    if(repo.language === 'Dart') langColor = 'bg-teal-400';
+
+                    const html = `
+                        <a href="${repo.html_url}" target="_blank" class="block p-4 rounded-md bg-dark-900 border border-dark-700 hover:border-gray-500 transition-all group flex flex-col justify-between h-32">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="ph ph-book-bookmark text-gray-500"></i>
+                                    <span class="font-bold text-accent-secondary group-hover:underline text-sm truncate">${repo.name}</span>
+                                    <span class="text-xs border border-dark-700 rounded-full px-2 text-gray-500 py-0.5 ml-auto">${repo.visibility || 'public'}</span>
+                                </div>
+                                <p class="text-xs text-gray-400 line-clamp-2">${repo.description || 'No description provided.'}</p>
+                            </div>
+                            <div class="flex items-center gap-4 mt-auto text-xs text-gray-500">
+                                ${repo.language ? `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${langColor}"></span> ${repo.language}</span>` : ''}
+                                ${repo.stargazers_count > 0 ? `<span class="flex items-center gap-1"><i class="ph ph-star"></i> ${repo.stargazers_count}</span>` : ''}
+                                ${repo.forks_count > 0 ? `<span class="flex items-center gap-1"><i class="ph ph-git-fork"></i> ${repo.forks_count}</span>` : ''}
+                            </div>
+                        </a>
+                    `;
+                    repoGrid.insertAdjacentHTML('beforeend', html);
+                });
+
+                const chartUrl = `https://ghchart.rshah.org/${GITHUB_USERNAME}`;
+                document.getElementById('gh-chart').src = chartUrl;
+
+            } catch (error) {
+                console.error("GitHub Fetch Error:", error);
+            }
+        }
+        fetchGitHubData();
+
+        // 7. GEMINI AI CHATBOT INTEGRATION
+        const chatWindow = document.getElementById('chat-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        
+        function toggleChat() {
+            if (chatWindow.classList.contains('hidden')) {
+                chatWindow.classList.remove('hidden');
+                chatWindow.classList.add('chat-enter');
+                chatWindow.classList.remove('chat-exit');
+                chatInput.focus();
+            } else {
+                chatWindow.classList.add('chat-exit');
+                chatWindow.classList.remove('chat-enter');
+                setTimeout(() => {
+                    chatWindow.classList.add('hidden');
+                }, 280);
+            }
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const userMsg = chatInput.value.trim();
+            if (!userMsg) return;
+
+            // Add User Message
+            addMessage('user', userMsg);
+            chatInput.value = '';
+
+            // Add Loading Indicator
+            const loadingId = addLoading();
+
+            try {
+                // Construct Context for Gemini
+                const context = `
+                    You are "Ditverse AI", a friendly assistant for Raditya Rizki Raharja's portfolio.
+                    Raditya is a Fullstack Developer & AI Enthusiast (Informatics Student, Sem 3).
+                    Skills: Golang (Backend), Laravel (Fullstack), PHP, JS (ES6+), Python (AI/Scripting), SQL, Tailwind, Git.
+                    Featured Projects:
+                    1. NetOps Tool (Python/Ansible): Network automation for switch/router config.
+                    2. Campus Lending App (Laravel/MySQL): Facility lending system.
+                    3. Sentiment Analysis (Python/NLP): Analyzing product reviews.
+                    Experience: IT Committee at Morris Org (Web maintenance).
+                    Github: @ditverse.
+                    Keep answers concise, professional, yet friendly. Use emojis occasionally.
+                `;
+
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: userMsg }]
+                        }],
+                        systemInstruction: {
+                            parts: [{ text: context }]
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                removeLoading(loadingId);
+
+                if (data.candidates && data.candidates[0].content) {
+                    const reply = data.candidates[0].content.parts[0].text;
+                    addMessage('ai', reply);
+                } else {
+                    addMessage('ai', "Maaf, saya sedang mengalami gangguan koneksi. Coba lagi nanti ya! 🤖");
+                }
+
+            } catch (error) {
+                removeLoading(loadingId);
+                console.error("Gemini Error:", error);
+                addMessage('ai', "Oops! Terjadi kesalahan pada sistem AI saya.");
+            }
+        }
+
+        function addMessage(role, text) {
+            const div = document.createElement('div');
+            div.className = 'flex gap-3 ' + (role === 'user' ? 'flex-row-reverse' : '');
+            
+            const avatar = role === 'user' 
+                ? '<div class="w-6 h-6 rounded-full bg-dark-700 flex-shrink-0 flex items-center justify-center"><i class="ph ph-user text-xs text-gray-400"></i></div>'
+                : '<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-accent-primary to-blue-500 flex-shrink-0 flex items-center justify-center"><i class="ph ph-sparkle text-xs text-white"></i></div>';
+
+            const bubbleClass = role === 'user'
+                ? 'bg-accent-primary text-dark-900 font-medium'
+                : 'bg-dark-700/50 text-gray-200 border border-dark-700';
+
+            const roundedClass = role === 'user' ? 'rounded-tr-none' : 'rounded-tl-none';
+
+            div.innerHTML = `
+                ${avatar}
+                <div class="${bubbleClass} p-3 rounded-2xl ${roundedClass} max-w-[85%] text-sm leading-relaxed shadow-sm">
+                    ${text}
+                </div>
+            `;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addLoading() {
+            const id = 'loading-' + Date.now();
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex gap-3';
+            div.innerHTML = `
+                <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-accent-primary to-blue-500 flex-shrink-0 flex items-center justify-center"><i class="ph ph-sparkle text-xs text-white"></i></div>
+                <div class="bg-dark-700/50 p-3 rounded-2xl rounded-tl-none border border-dark-700 flex items-center gap-1">
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full typing-dot"></div>
+                </div>
+            `;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+
+        function removeLoading(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+    </script>
+</body>
+</html>
